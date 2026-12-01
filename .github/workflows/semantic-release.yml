@@ -83,7 +83,7 @@ jobs:
       - name: Conventional Commit version and changelog
         id: semantic
         if: steps.guard.outputs.ready == 'true' && steps.baseline.outputs.initial == 'false'
-        uses: python-semantic-release/python-semantic-release@v10.6.2
+        uses: python-semantic-release/python-semantic-release@v10.7.0
         with:
           config_file: release.toml
           github_token: ${{ secrets.GITHUB_TOKEN }}
