@@ -32,12 +32,12 @@ public enum RecordingHistoryCatalog {
                                         try FileManager.default.trashItem(at: url, resultingItemURL: nil)
                                     }) -> RetentionResult {
         let cutoff = now.addingTimeInterval(-retentionInterval)
-        let excluded = Set(excluding.map { $0.standardizedFileURL })
+        let excluded = Set(excluding.map(canonicalPath))
         var retained: [SavedRecording] = []
         var removed: [URL] = []
         var failures: [URL] = []
         for recording in recordings {
-            guard recording.recordedAt < cutoff, !excluded.contains(recording.url) else {
+            guard recording.recordedAt < cutoff, !excluded.contains(canonicalPath(recording.url)) else {
                 retained.append(recording)
                 continue
             }
@@ -107,6 +107,15 @@ public enum RecordingHistoryCatalog {
         let recordedAt = [values.creationDate, values.contentModificationDate].compactMap { $0 }.max() ?? .distantPast
         return SavedRecording(url: url, recordedAt: recordedAt,
                               fileSize: Int64(max(0, values.fileSize ?? 0)))
+    }
+
+    /// Canonicalizes symlinked ancestor directories (such as /var vs /private/var on macOS)
+    /// without resolving a symlink on the leaf item itself.
+    private static func canonicalPath(_ candidate: URL) -> String {
+        let standardized = candidate.standardizedFileURL
+        guard standardized.isFileURL else { return standardized.path }
+        let parent = standardized.deletingLastPathComponent().resolvingSymlinksInPath()
+        return parent.appendingPathComponent(standardized.lastPathComponent).standardizedFileURL.path
     }
 }
 
