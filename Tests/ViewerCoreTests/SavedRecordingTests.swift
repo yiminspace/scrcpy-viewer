@@ -96,6 +96,26 @@ final class SavedRecordingTests: XCTestCase {
         XCTAssertEqual(result.recordings.count, 1)
     }
 
+    func testRetentionExcludesSymlinkAliasedParentPath() throws {
+        let root = try temporaryDirectory()
+        defer { try? FileManager.default.removeItem(at: root) }
+        let realDir = root.appendingPathComponent("real", isDirectory: true)
+        let aliasDir = root.appendingPathComponent("alias", isDirectory: true)
+        try FileManager.default.createDirectory(at: realDir, withIntermediateDirectories: true)
+        try FileManager.default.createSymbolicLink(at: aliasDir, withDestinationURL: realDir)
+        let now = Date(timeIntervalSince1970: 1_700_000_000)
+        let old = now.addingTimeInterval(-RecordingHistoryCatalog.retentionInterval - 10)
+        let protected = try file("protected.mp4", in: realDir, recordedAt: old)
+        let expired = try file("expired.mp4", in: realDir, recordedAt: old)
+        let aliasedExclude = aliasDir.appendingPathComponent("sub/../protected.mp4")
+        let catalog = RecordingHistoryCatalog.list(recordedURLs: [], directory: realDir)
+        let result = RecordingHistoryCatalog.retainRecent(catalog, now: now, excluding: [aliasedExclude]) { _ in
+            // Only expired should be trashed; protected via aliased ancestor must stay excluded.
+        }
+        XCTAssertEqual(result.removed, [expired])
+        XCTAssertEqual(result.recordings.map(\.url), [protected])
+    }
+
     func testThumbnailDecodesSavedMP4WithinBoundsAndReportsDuration() async throws {
         let root = try temporaryDirectory()
         defer { try? FileManager.default.removeItem(at: root) }
