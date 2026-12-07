@@ -2,6 +2,34 @@
 
 <!-- version list -->
 
+## v0.10.5 (2026-12-07)
+
+### Bug Fixes
+
+- 规范化录屏保留排除路径并代码化仓库不变式门禁 ([#16](https://github.com/yiminspace/scrcpy-viewer/pull/16),
+  [`ddea1e7`](https://github.com/yiminspace/scrcpy-viewer/commit/ddea1e70bf18f387e97c7c7da0f29318aa1fb512))
+
+### Continuous Integration
+
+- Bump actions/checkout from 4 to 7 ([#3](https://github.com/yiminspace/scrcpy-viewer/pull/3),
+  [`50b5fcd`](https://github.com/yiminspace/scrcpy-viewer/commit/50b5fcd9610bac40efc13a1fdffb19dcc80b1364))
+
+- Bump actions/setup-python from 5 to 7 ([#2](https://github.com/yiminspace/scrcpy-viewer/pull/2),
+  [`ac4fbb3`](https://github.com/yiminspace/scrcpy-viewer/commit/ac4fbb3ff8e61a3154a3855df77f4b00d23eec07))
+
+- Bump actions/upload-artifact from 4 to 7
+  ([#1](https://github.com/yiminspace/scrcpy-viewer/pull/1),
+  [`d3396a8`](https://github.com/yiminspace/scrcpy-viewer/commit/d3396a813d0cc72c2f66eb23dd3177127052a68d))
+
+- Bump python-semantic-release/python-semantic-release
+  ([#15](https://github.com/yiminspace/scrcpy-viewer/pull/15),
+  [`e7c564a`](https://github.com/yiminspace/scrcpy-viewer/commit/e7c564aff0b8cf21653b991d8a337d7f4ec69e1e))
+
+- Bump python-semantic-release/python-semantic-release from 10.6.2 to 10.7.0
+  ([#15](https://github.com/yiminspace/scrcpy-viewer/pull/15),
+  [`e7c564a`](https://github.com/yiminspace/scrcpy-viewer/commit/e7c564aff0b8cf21653b991d8a337d7f4ec69e1e))
+
+
 ## v0.10.4 (2026-11-18)
 
 ### Bug Fixes
